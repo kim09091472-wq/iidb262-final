@@ -1,10 +1,791 @@
 <!doctype html>
-<html lang="ko">
+<html lang="de">
   <head>
     <meta charset="UTF-8" />
-    <title>사이트 테스트</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Musica Viva — Interactive Poster</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background: #f5f5f5;
+        color: #000;
+        font-family: Arial, Helvetica, sans-serif;
+        overflow-x: hidden;
+      }
+
+      .poster {
+        width: 100%;
+        aspect-ratio: 1.6 / 1;
+        background: #d9d9d9;
+        position: relative;
+        overflow: hidden;
+        container-type: inline-size;
+      }
+
+      /* MAIN TITLE */
+
+      .title {
+        position: absolute;
+        left: 1.6%;
+        top: 6%;
+        z-index: 2;
+        will-change: transform;
+      }
+
+      .title h1 {
+        font-size: 8.3cqw;
+        line-height: 0.79;
+        letter-spacing: -0.075em;
+        font-weight: 800;
+      }
+
+      .title span {
+        display: block;
+        will-change: transform;
+      }
+
+      /* GEOMETRIC SHAPES */
+
+      .shape-area {
+        position: absolute;
+        width: 48%;
+        height: 43%;
+        left: 35%;
+        top: 12%;
+      }
+
+      .shape {
+        position: absolute;
+        display: block;
+        padding: 0;
+        border: none;
+        border-radius: 0;
+        appearance: none;
+        cursor: default;
+        touch-action: none;
+        will-change: left, top;
+      }
+
+      .gray-top {
+        width: 13%;
+        aspect-ratio: 1;
+        background: #a5a2a2;
+        left: 45%;
+        top: 0%;
+      }
+
+      .blue {
+        width: 13%;
+        aspect-ratio: 1;
+        background: #302fae;
+        left: 5%;
+        top: 45%;
+      }
+
+      .black-one {
+        width: 13%;
+        aspect-ratio: 1;
+        background: #080505;
+        left: 18%;
+        top: 45%;
+      }
+
+      .red {
+        width: 13%;
+        aspect-ratio: 1;
+        background: #d5282b;
+        left: 45%;
+        top: 45%;
+      }
+
+      .black-two {
+        width: 13%;
+        aspect-ratio: 1;
+        background: #1e1e1e;
+        left: 64%;
+        top: 45%;
+      }
+
+      .yellow {
+        width: 13%;
+        aspect-ratio: 1;
+        background: #d6bd43;
+        left: 91%;
+        top: 45%;
+      }
+
+      .gray-bottom {
+        width: 13%;
+        aspect-ratio: 1;
+        background: #a5a2a2;
+        left: 45%;
+        top: 75%;
+      }
+
+      /* INFORMATION GRID */
+
+      .information {
+        position: absolute;
+        left: 1.6%;
+        right: 1.6%;
+        bottom: 5%;
+        height: 28%;
+        display: grid;
+        grid-template-columns: 1.15fr 0.8fr 1fr;
+        column-gap: 2%;
+        align-items: start;
+      }
+
+      .composers {
+        font-size: 2.8cqw;
+        font-weight: 700;
+        line-height: 1.32;
+        letter-spacing: -0.045em;
+        will-change: transform;
+      }
+
+      .composers p {
+        white-space: nowrap;
+        will-change: transform;
+      }
+
+      .small-info {
+        font-size: 0.88cqw;
+        line-height: 1.4;
+        padding-top: 2%;
+      }
+
+      .small-info p {
+        will-change: transform;
+      }
+
+      .body-copy {
+        font-size: 0.9cqw;
+        line-height: 1.32;
+        text-align: left;
+        word-break: normal;
+        will-change: transform;
+      }
+
+      /* TABLET */
+
+      @media (max-width: 900px) {
+        .poster {
+          aspect-ratio: 0.75 / 1;
+        }
+
+        .title {
+          left: 3%;
+          top: 4%;
+        }
+
+        .title h1 {
+          font-size: 12.2cqw;
+          line-height: 0.78;
+        }
+
+        .shape-area {
+          width: 64%;
+          height: 27%;
+          left: 23%;
+          top: 22%;
+        }
+
+        .shape {
+          width: 8.5%;
+        }
+
+        .gray-top {
+          left: 45%;
+          top: 0;
+        }
+
+        .blue {
+          left: 5%;
+          top: 45%;
+        }
+
+        .black-one {
+          left: 13.5%;
+          top: 45%;
+        }
+
+        .red {
+          left: 45%;
+          top: 45%;
+        }
+
+        .black-two {
+          left: 54%;
+          top: 45%;
+        }
+
+        .yellow {
+          left: 80%;
+          top: 45%;
+        }
+
+        .gray-bottom {
+          left: 45%;
+          top: 75%;
+        }
+
+        .information {
+          left: 3%;
+          right: 3%;
+          bottom: 5%;
+          height: 29%;
+          grid-template-columns: 1.15fr 0.8fr 1fr;
+          column-gap: 2%;
+        }
+
+        .composers {
+          font-size: 4.1cqw;
+          line-height: 1.3;
+        }
+
+        .small-info {
+          font-size: 1.55cqw;
+        }
+
+        .body-copy {
+          font-size: 1.6cqw;
+          line-height: 1.3;
+        }
+      }
+
+      /* MOBILE */
+
+      @media (max-width: 480px) {
+        .poster {
+          aspect-ratio: 0.5 / 1;
+        }
+
+        .title {
+          left: 5%;
+          top: 5%;
+        }
+
+        .title h1 {
+          font-size: 12.8cqw;
+          line-height: 0.8;
+        }
+
+        .shape-area {
+          width: 62%;
+          height: 23%;
+          left: 20%;
+          top: 32%;
+        }
+
+        .shape {
+          width: 8%;
+        }
+
+        .gray-top {
+          left: 45%;
+          top: 0;
+        }
+
+        .blue {
+          left: 8%;
+          top: 47%;
+        }
+
+        .black-one {
+          left: 16%;
+          top: 47%;
+        }
+
+        .red {
+          left: 45%;
+          top: 47%;
+        }
+
+        .black-two {
+          left: 53%;
+          top: 47%;
+        }
+
+        .yellow {
+          left: 82%;
+          top: 47%;
+        }
+
+        .gray-bottom {
+          left: 45%;
+          top: 75%;
+        }
+
+        .information {
+          left: 5%;
+          right: 5%;
+          bottom: 4%;
+          height: 25%;
+          grid-template-columns: 1.1fr 0.8fr 1fr;
+          column-gap: 3%;
+        }
+
+        .composers {
+          font-size: 2.65cqw;
+          line-height: 1.35;
+          letter-spacing: -0.05em;
+        }
+
+        .small-info {
+          font-size: 1.45cqw;
+          line-height: 1.35;
+        }
+
+        .body-copy {
+          font-size: 1.5cqw;
+          line-height: 1.32;
+        }
+      }
+
+      @media (max-width: 380px) {
+        .title h1 {
+          font-size: 12.8cqw;
+        }
+
+        .shape-area {
+          width: 62%;
+        }
+
+        .information {
+          column-gap: 3%;
+        }
+      }
+    </style>
   </head>
+
   <body>
-    <h1>안녕하세요! 바보열 렸어요 🎉</h1>
+    <main class="poster">
+      <header class="title">
+        <h1>
+          <span>musica</span>
+          <span>viva</span>
+        </h1>
+      </header>
+
+      <section class="shape-area">
+        <button class="shape gray-top" aria-label="Gray square"></button>
+        <button class="shape blue" aria-label="Blue square"></button>
+        <button class="shape black-one" aria-label="Black square"></button>
+        <button class="shape red" aria-label="Red square"></button>
+        <button class="shape black-two" aria-label="Black square"></button>
+        <button class="shape yellow" aria-label="Yellow square"></button>
+        <button class="shape gray-bottom" aria-label="Gray square"></button>
+      </section>
+
+      <section class="information">
+        <div class="composers">
+          <p>matthias hauer</p>
+          <p>werner speth</p>
+          <p>karlheinz stockhausen</p>
+          <p>jacques wildberger</p>
+          <p>igor stravinsky</p>
+        </div>
+
+        <div class="small-info">
+          <p>kleiner tonhallesa al</p>
+          <br />
+          <p>matthias hauer</p>
+          <p>jacques wildberger</p>
+          <p>igor stravinsky</p>
+        </div>
+
+        <div class="body-copy">
+          donnerstag, 19. november uhr kammermusikabend der
+          tonhalle-gesellschaft. 1. konzert im zyklus «musica viva»
+          tonhalle-quartett, zürcher bläser-quintett adolf neumeier, schlagzeug
+          rudolf am bach, klavier matthias hauer zwölftonspeil für
+          streichquartett (1954) uraufführung werner speth quintett für bläser
+          (1957) uraufführung k. stockhausen zyklus für einen schlagzeuger
+          (1959) jacques wildberger quartett für flöte, klarinette, violine und
+          violoncello (1951) igor stravinsky septett für klarinette, horn,
+          fagott, klavier, violine, viola, violoncello (1953) karten zu fr. 3.30
+          bis 7.70 tonhallenkasse, hug, jecklin, kuoni, depositenkasse
+          kreditisalt oerlikon
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const poster = document.querySelector(".poster");
+      const area = document.querySelector(".shape-area");
+
+      const shapes = [...document.querySelectorAll(".shape")];
+
+      let areaWidth = area.clientWidth;
+      let areaHeight = area.clientHeight;
+
+      let pointer = null;
+      let textPointer = null;
+
+      /* SETTINGS */
+
+      const settings = {
+        radius: 180,
+        strength: 1900,
+        spring: 20,
+        friction: 5.5,
+        bounce: 0.8,
+        maxSpeed: 900,
+      };
+
+      const textSettings = {
+        radius: 280,
+        spring: 0.14,
+        friction: 0.84,
+      };
+
+      /* CREATE SHAPE OBJECTS */
+
+      function createObjects() {
+        return shapes.map((shape) => {
+          const x = shape.offsetLeft;
+          const y = shape.offsetTop;
+
+          return {
+            element: shape,
+            x,
+            y,
+            homeX: x,
+            homeY: y,
+            width: shape.offsetWidth,
+            height: shape.offsetHeight,
+            vx: 0,
+            vy: 0,
+          };
+        });
+      }
+
+      let objects = createObjects();
+
+      /* POINTER TRACKING */
+
+      function getPosition(event, element) {
+        const rect = element.getBoundingClientRect();
+
+        return {
+          x: event.clientX - rect.left,
+          y: event.clientY - rect.top,
+        };
+      }
+
+      area.addEventListener("pointermove", (event) => {
+        if (event.pointerType === "touch") return;
+
+        pointer = getPosition(event, area);
+      });
+
+      area.addEventListener("pointerleave", () => {
+        pointer = null;
+      });
+
+      poster.addEventListener("pointermove", (event) => {
+        if (event.pointerType === "touch") return;
+
+        textPointer = getPosition(event, poster);
+      });
+
+      poster.addEventListener("pointerleave", () => {
+        textPointer = null;
+      });
+
+      poster.addEventListener("pointerdown", (event) => {
+        if (event.pointerType === "touch") {
+          textPointer = getPosition(event, poster);
+        }
+      });
+
+      poster.addEventListener("pointerup", (event) => {
+        if (event.pointerType === "touch") {
+          textPointer = null;
+          pointer = null;
+        }
+      });
+
+      /* CURSOR REPULSION */
+
+      function cursorForce(obj, dt) {
+        if (!pointer) return;
+
+        const centerX = obj.x + obj.width / 2;
+        const centerY = obj.y + obj.height / 2;
+
+        const dx = centerX - pointer.x;
+        const dy = centerY - pointer.y;
+
+        const distance = Math.sqrt(dx * dx + dy * dy);
+
+        if (distance < settings.radius && distance > 0.01) {
+          const force = settings.strength * (1 - distance / settings.radius);
+
+          obj.vx += (dx / distance) * force * dt;
+          obj.vy += (dy / distance) * force * dt;
+        }
+      }
+
+      /* RETURN TO ORIGINAL POSITION */
+
+      function returnHome(obj, dt) {
+        const dx = obj.homeX - obj.x;
+        const dy = obj.homeY - obj.y;
+
+        obj.vx += dx * settings.spring * dt;
+        obj.vy += dy * settings.spring * dt;
+      }
+
+      /* SHAPE COLLISION */
+
+      function objectCollision() {
+        for (let i = 0; i < objects.length; i++) {
+          for (let j = i + 1; j < objects.length; j++) {
+            const a = objects[i];
+            const b = objects[j];
+
+            const dx = a.x + a.width / 2 - (b.x + b.width / 2);
+
+            const dy = a.y + a.height / 2 - (b.y + b.height / 2);
+
+            const overlapX = (a.width + b.width) / 2 - Math.abs(dx);
+
+            const overlapY = (a.height + b.height) / 2 - Math.abs(dy);
+
+            if (overlapX <= 0 || overlapY <= 0) continue;
+
+            if (overlapX < overlapY) {
+              const direction = dx >= 0 ? 1 : -1;
+              const push = overlapX / 2;
+
+              a.x += direction * push;
+              b.x -= direction * push;
+
+              const relativeVelocity = (a.vx - b.vx) * direction;
+
+              if (relativeVelocity < 0) {
+                const impulse = (-(1 + settings.bounce) * relativeVelocity) / 2;
+
+                a.vx += impulse * direction;
+                b.vx -= impulse * direction;
+              }
+            } else {
+              const direction = dy >= 0 ? 1 : -1;
+              const push = overlapY / 2;
+
+              a.y += direction * push;
+              b.y -= direction * push;
+
+              const relativeVelocity = (a.vy - b.vy) * direction;
+
+              if (relativeVelocity < 0) {
+                const impulse = (-(1 + settings.bounce) * relativeVelocity) / 2;
+
+                a.vy += impulse * direction;
+                b.vy -= impulse * direction;
+              }
+            }
+          }
+        }
+      }
+
+      /* WALL COLLISION */
+
+      function wallCollision(obj) {
+        if (obj.x < 0) {
+          obj.x = 0;
+          obj.vx = Math.abs(obj.vx) * settings.bounce;
+        }
+
+        if (obj.x + obj.width > areaWidth) {
+          obj.x = areaWidth - obj.width;
+          obj.vx = -Math.abs(obj.vx) * settings.bounce;
+        }
+
+        if (obj.y < 0) {
+          obj.y = 0;
+          obj.vy = Math.abs(obj.vy) * settings.bounce;
+        }
+
+        if (obj.y + obj.height > areaHeight) {
+          obj.y = areaHeight - obj.height;
+          obj.vy = -Math.abs(obj.vy) * settings.bounce;
+        }
+      }
+
+      /* TYPOGRAPHY MICRO INTERACTION */
+
+      // 제목, 작곡가, 본문, 본문 옆 정보 글씨를 각각 독립적으로 움직임
+      const textElements = [
+        ...document.querySelectorAll(".title h1 span"),
+        ...document.querySelectorAll(".composers p"),
+        ...document.querySelectorAll(".small-info p"),
+        ...document.querySelectorAll(".body-copy"),
+      ];
+
+      const textObjects = textElements.map((element) => ({
+        element,
+
+        maxMove: element.closest(".title")
+          ? 10
+          : element.closest(".composers")
+            ? 8
+            : 1.5,
+
+        x: 0,
+        y: 0,
+        vx: 0,
+        vy: 0,
+        homeX: 0,
+        homeY: 0,
+      }));
+
+      // 각 텍스트의 원래 위치 저장
+      function setTextHomePositions() {
+        const posterRect = poster.getBoundingClientRect();
+
+        textObjects.forEach((obj) => {
+          obj.element.style.transform = "translate3d(0, 0, 0)";
+
+          const rect = obj.element.getBoundingClientRect();
+
+          obj.homeX = rect.left - posterRect.left + rect.width / 2;
+          obj.homeY = rect.top - posterRect.top + rect.height / 2;
+
+          obj.x = 0;
+          obj.y = 0;
+          obj.vx = 0;
+          obj.vy = 0;
+        });
+      }
+
+      setTextHomePositions();
+
+      // 텍스트 움직임 계산
+      function updateTextMotion() {
+        textObjects.forEach((obj) => {
+          let targetX = 0;
+          let targetY = 0;
+
+          if (textPointer) {
+            const dx = obj.homeX - textPointer.x;
+            const dy = obj.homeY - textPointer.y;
+
+            const distance = Math.sqrt(dx * dx + dy * dy);
+
+            if (distance < textSettings.radius && distance > 0.01) {
+              const force = 1 - distance / textSettings.radius;
+
+              targetX = (dx / distance) * obj.maxMove * force;
+              targetY = (dy / distance) * obj.maxMove * force;
+            }
+          }
+
+          obj.vx += (targetX - obj.x) * textSettings.spring;
+          obj.vy += (targetY - obj.y) * textSettings.spring;
+
+          obj.vx *= textSettings.friction;
+          obj.vy *= textSettings.friction;
+
+          obj.x += obj.vx;
+          obj.y += obj.vy;
+
+          obj.element.style.transform = `translate3d(${obj.x}px, ${obj.y}px, 0)`;
+        });
+      }
+
+      /* RESPONSIVE RESIZE */
+
+      let resizeTimer;
+
+      window.addEventListener("resize", () => {
+        clearTimeout(resizeTimer);
+
+        resizeTimer = setTimeout(() => {
+          areaWidth = area.clientWidth;
+          areaHeight = area.clientHeight;
+
+          objects.forEach((obj) => {
+            obj.element.style.left = "";
+            obj.element.style.top = "";
+
+            const x = obj.element.offsetLeft;
+            const y = obj.element.offsetTop;
+
+            obj.x = x;
+            obj.y = y;
+
+            obj.homeX = x;
+            obj.homeY = y;
+
+            obj.width = obj.element.offsetWidth;
+            obj.height = obj.element.offsetHeight;
+
+            obj.vx = 0;
+            obj.vy = 0;
+          });
+
+          setTextHomePositions();
+
+          pointer = null;
+          textPointer = null;
+        }, 150);
+      });
+
+      /* ANIMATION LOOP */
+
+      let lastTime = 0;
+
+      function animate(time) {
+        const dt = lastTime ? Math.min((time - lastTime) / 1000, 0.032) : 0.016;
+
+        lastTime = time;
+
+        objects.forEach((obj) => {
+          cursorForce(obj, dt);
+          returnHome(obj, dt);
+
+          const speed = Math.sqrt(obj.vx * obj.vx + obj.vy * obj.vy);
+
+          if (speed > settings.maxSpeed) {
+            const scale = settings.maxSpeed / speed;
+
+            obj.vx *= scale;
+            obj.vy *= scale;
+          }
+
+          obj.x += obj.vx * dt;
+          obj.y += obj.vy * dt;
+
+          const damping = Math.exp(-settings.friction * dt);
+
+          obj.vx *= damping;
+          obj.vy *= damping;
+        });
+
+        objectCollision();
+
+        objects.forEach((obj) => {
+          wallCollision(obj);
+
+          obj.element.style.left = obj.x + "px";
+          obj.element.style.top = obj.y + "px";
+        });
+
+        updateTextMotion();
+
+        requestAnimationFrame(animate);
+      }
+
+      requestAnimationFrame(animate);
+    </script>
   </body>
 </html>
